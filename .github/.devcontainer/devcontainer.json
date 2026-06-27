@@ -1,0 +1,53 @@
+{
+  "name": "DankMaterialShell Arch",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "USERNAME": "vscode",
+      "USER_UID": "1000",
+      "USER_GID": "1000"
+    }
+  },
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "updateRemoteUserUID": true,
+  "runArgs": [
+    "--cap-add=SYS_PTRACE",
+    "--security-opt=seccomp=unconfined"
+  ],
+  "remoteEnv": {
+    "GOPATH": "/home/vscode/go",
+    "PATH": "/home/vscode/go/bin:${containerEnv:PATH}",
+    "QMLLINT": "/usr/lib/qt6/bin/qmllint"
+  },
+  "postCreateCommand": "touch quickshell/.qmlls.ini && git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.Go",
+        "TheQtCompany.qt-qml",
+        "timonwong.shellcheck"
+      ],
+      "settings": {
+        "go.toolsManagement.autoUpdate": false,
+        "go.gopath": "/home/vscode/go",
+        "qt-qml.doNotAskForQmllsDownload": true,
+        "qt-qml.qmlls.customExePath": "/usr/lib/qt6/bin/qmlls",
+        "qt-core.additionalQtPaths": [
+          {
+            "name": "Qt-6-Arch",
+            "path": "/usr/bin/qmake6"
+          }
+        ],
+        "[go]": {
+          "editor.defaultFormatter": "golang.go",
+          "editor.formatOnSave": true
+        },
+        "[qml]": {
+          "editor.defaultFormatter": "qt-project.qmlls",
+          "editor.formatOnSave": true
+        }
+      }
+    }
+  }
+}
